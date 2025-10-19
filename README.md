@@ -8,7 +8,7 @@
 
 💻 **Developer?** Check out the [contributing guidelines](./CONTRIBUTING.md) to get involved!
 
----
+
 
 ## ℹ️ User Support
 

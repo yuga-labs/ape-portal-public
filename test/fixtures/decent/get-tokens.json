@@ -1,0 +1,28 @@
+{
+  "1": [
+    {
+      "chainId": 1,
+      "address": "0x6B175474E89094C44Da98b954EedeAC495271d0F",
+      "name": "Dai Stablecoin",
+      "symbol": "DAI",
+      "decimals": 18,
+      "logo": "https://static.alchemyapi.io/images/assets/4943.png",
+      "isNative": false,
+      "balance": "0n",
+      "balanceFloat": 0
+    }
+  ],
+  "33139": [
+    {
+      "chainId": 33139,
+      "address": "0xA2235d059F80e176D931Ef76b6C51953Eb3fBEf4",
+      "name": "Ape USD",
+      "symbol": "Ape-USD",
+      "decimals": 18,
+      "logo": "https://box-v4.api.decentxyz.com/tokens/ape-usd.svg",
+      "isNative": false,
+      "balance": "0n",
+      "balanceFloat": 0
+    }
+  ]
+}

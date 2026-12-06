@@ -31,6 +31,7 @@ import {
 } from '../../../lib/components/ui/buttons/TabButton.tsx';
 import { apeChain } from 'viem/chains';
 import { BridgeTransactionData } from '../../../lib/classes/BridgeTransactionData.ts';
+import tokenResponses from '../../fixtures/decent/get-tokens.json';
 
 MotionGlobalConfig.skipAnimations = true;
 
@@ -57,14 +58,35 @@ const expectSourceAndDestinationTokens = (
   ).toBeInTheDocument();
 };
 
+const originalFetch = globalThis.fetch;
+
 describe('ApePortal', () => {
   beforeEach(() => {
     userEvent.setup();
     vi.clearAllMocks();
+    vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
+      const url = new URL(input instanceof Request ? input.url : String(input));
+      if (
+        url.hostname === 'box-v4.api.decentxyz.com' &&
+        url.pathname === '/api/getTokens'
+      ) {
+        const chainId = url.searchParams.get(
+          'chainId',
+        ) as keyof typeof tokenResponses;
+        return Promise.resolve(
+          new Response(JSON.stringify(tokenResponses[chainId] ?? []), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          }),
+        );
+      }
+      return originalFetch(input, init);
+    });
   });
 
   afterEach(() => {
     cleanup();
+    vi.mocked(globalThis.fetch).mockRestore();
   });
 
   it('renders the default tab correctly with onramp disabled', async () => {
@@ -1327,7 +1349,7 @@ describe('ApePortal', () => {
         await userEvent.click(daiButton);
       },
       {
-        timeout: 20_000, // Wait longer since the assets depend on decent APIs
+        timeout: 20_000,
       },
     );
 
@@ -1346,7 +1368,7 @@ describe('ApePortal', () => {
         await userEvent.click(apeUsdButton);
       },
       {
-        timeout: 20_000, // Wait longer since the assets depend on decent APIs
+        timeout: 20_000,
       },
     );
 
